@@ -143,6 +143,50 @@ main__button:hover {
 }
 
 
+.main__button_delete {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.main__button_delete:hover {
+  opacity: 0.6;
+}
+
+
+/* Popup de imagen ampliada */
+.popup__container_image {
+  max-width: none;
+  height: auto;
+  margin: auto;
+  background: transparent;
+  align-items: flex-end;
+}
+
+.popup__figure {
+  margin: 0 auto;
+}
+
+.popup__image {
+  display: block;
+  max-width: 75vw;
+  max-height: 75vh;
+  border-radius: 10px;
+}
+
+.popup__caption {
+  color: #fff;
+  text-align: center;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+
 
 /* 768 px (tablet) */
 

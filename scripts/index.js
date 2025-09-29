@@ -1,45 +1,45 @@
-// === Selección de elementos del DOM ===
+// Elementos del perfil
+const profileName = document.querySelector('.main__content_name');
+const profileJob  = document.querySelector('.main__content_job');
 
-// Botones
-const editButton = document.querySelector('.main__button_edit');
-const closeButton = document.querySelector('.popup__button_close');
+// Botón que abre el popup de editar
+const editOpenButton = document.querySelector('.main__button_edit');
 
-// Popup y formulario
-const popup = document.querySelector('.popup');
-const form = document.querySelector('.popup__form');
+// Formulario de edición
+const formEdit = document.querySelector('.form-edit');
 
-// Inputs del formulario
-const nameInput = document.querySelector('.popup__input_name');
+// Inputs del formulario de edición
+const nameInput  = document.querySelector('.popup__input_name');
 const aboutInput = document.querySelector('.popup__input_about');
 
-// Texto visible en el perfil
-const profileName = document.querySelector('.main__content_name');
-const profileJob = document.querySelector('.main__content_job');
+// Popup de edición (buscado de forma robusta a partir del form)
+const editPopup = formEdit.closest('.popup');
+// Botón de cerrar del popup de edición
+const editCloseButton = editPopup.querySelector('.popup__button_close');
 
-// === Funciones ===
+// --- Funciones ---
 
-// Abrir popup y rellenar los campos con los datos actuales del perfil
-function openPopup() {
-  nameInput.value = profileName.textContent.trim();
+function openEditPopup() {
+  // Pre-cargar valores actuales del perfil
+  nameInput.value  = profileName.textContent.trim();
   aboutInput.value = profileJob.textContent.trim();
-  popup.classList.add('popup_opened');
+  editPopup.classList.add('popup_opened');
 }
 
-// Cerrar popup
-function closePopup() {
-  popup.classList.remove('popup_opened');
+function closeEditPopup() {
+  editPopup.classList.remove('popup_opened');
 }
 
-// Guardar los datos del formulario en el perfil
+// Controlador de envío del formulario "Editar perfil"
 function handleProfileFormSubmit(evt) {
-  evt.preventDefault(); // Evita el comportamiento por defecto del formulario
+  evt.preventDefault();
   profileName.textContent = nameInput.value;
-  profileJob.textContent = aboutInput.value;
-  closePopup(); // Cierra el popup después de guardar
+  profileJob.textContent  = aboutInput.value;
+  closeEditPopup();
 }
 
-// === Event Listeners ===
+// --- Listeners ---
 
-editButton.addEventListener('click', openPopup);
-closeButton.addEventListener('click', closePopup);
-form.addEventListener('submit', handleProfileFormSubmit);
+editOpenButton.addEventListener('click', openEditPopup);
+editCloseButton.addEventListener('click', closeEditPopup);
+formEdit.addEventListener('submit', handleProfileFormSubmit);
