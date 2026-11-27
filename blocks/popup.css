@@ -67,37 +67,59 @@
 .popup__content {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 45px;
   width: 360px;
   margin: auto;
   border: 0;
   padding: 0;
 }
 
+.popup__field {
+  position: relative;
+}
+
 .popup__input {
   width: 360px;
   border: 0;
-  border-bottom: 1px solid #000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.popup__input_type_error {
+  border-bottom-color: #f00;
+}
+
+.popup__error {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  font-size: 12px;
+  line-height: 15px;
+  color: #f00;
+  visibility: hidden;
+}
+
+.popup__error_visible {
+  visibility: visible;
 }
 
 .popup__button_save {
   width: 100%;
   background-color: #000;
+  border: 1px solid #000;
+  border-radius: 2px;
   padding: 10px;
   margin-bottom: 40px;
 }
 
 .popup__button_disabled {
-  background-color: #c4c4c4;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: rgba(0, 0, 0, 0.2);
   cursor: default;
 }
 
-.popup__input_type_error {
-  border-bottom: 1px solid #f00;
-}
-
-.popup__error_visible {
-  color: #f00;
+.popup__button_disabled:hover {
+  opacity: 1;
 }
 
 @media screen and (min-width: 320px) and (max-width: 585px) {

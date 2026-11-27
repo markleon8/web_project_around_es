@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Around the US I Top Places  </title>
+    <title>Around the US I Top Places </title>
     <meta name="description" content="Top places in the US you don't want to miss as a Mexican" />
     <meta name="author" content="Marco Antonio Romero en TripleTen" />
     <meta name="keywords" content="US top places, california beach, las vegas, visit the US " />
@@ -14,23 +14,17 @@
   <body>
     <div class="page">
       <header class="header">
-          <img
-            src="./images/vector.svg"
-            alt="Logo"
-            class="header__image"
-          />
+        <img src="./images/vector.svg" alt="Logo de Around the U.S." class="header__image" />
       </header>
-
 
       <main class="main">
         <div class="main__profile">
-
           <div class="main__content-avatar">
-            <img src="./images/avatar.jpg" alt="profile-avatar" class="main__profile-avatar" />
+            <img src="./images/avatar.jpg" alt="Foto de perfil" class="main__profile-avatar" />
           </div>
 
           <div class="main__content-info">
-            <p class="main__content main__content_name">Marco Romero </p>
+            <p class="main__content main__content_name">Marco Romero</p>
             <p class="main__content main__content_job">Web Traveler</p>
             <button type="button" class="main__button main__button_edit">
               &#x1F58C;
@@ -40,22 +34,19 @@
           <button type="button" class="main__button main__button_add">
             &#x1F7A3;
           </button>
-
         </div>
 
-      <!-- cards inyectadas dinámicamente con array de JS -->
-        <div class="main__gallery">
-        </div>
-
+        <!-- tarjetas inyectadas dinámicamente con JS -->
+        <div class="main__gallery"></div>
       </main>
 
       <!-- popup editar perfil -->
-      <div class="popup">
+      <div class="popup popup_edit">
         <div class="popup__container">
           <button type="button" class="popup__button popup__button_close">
             &#x1F7A9;
           </button>
-          <form class="popup__form form-edit" novalidate>
+          <form class="popup__form form-edit" name="edit-profile" novalidate>
             <h2 class="popup__subtitle">Editar perfil</h2>
             <fieldset class="popup__content">
               <label class="popup__field">
@@ -63,24 +54,26 @@
                   type="text"
                   class="popup__input popup__input_name"
                   placeholder="Nombre completo"
+                  name="name"
+                  id="name-input"
                   minlength="2"
                   maxlength="40"
-                  id="name-input"
                   required
                 />
-                <span class="popup__input-error name-input-error"></span>
+                <span class="popup__error" id="name-input-error"></span>
               </label>
               <label class="popup__field">
                 <input
                   type="text"
                   class="popup__input popup__input_about"
                   placeholder="Acerca de mi"
+                  name="about"
+                  id="about-input"
                   minlength="2"
                   maxlength="200"
-                  id="about-input"
                   required
                 />
-                <span class="popup__input-error about-input-error"></span>
+                <span class="popup__error" id="about-input-error"></span>
               </label>
               <button type="submit" class="popup__button popup__button_save">
                 Guardar
@@ -89,7 +82,6 @@
           </form>
         </div>
       </div>
-      <!-- popup -->
 
       <!-- popup añadir tarjeta -->
       <div class="popup popup_add">
@@ -97,7 +89,7 @@
           <button type="button" class="popup__button popup__button_close">
             &#x1F7A9;
           </button>
-          <form class="popup__form form-add" novalidate>
+          <form class="popup__form form-add" name="add-place" novalidate>
             <h2 class="popup__subtitle">Nuevo Lugar</h2>
             <fieldset class="popup__content">
               <label class="popup__field">
@@ -105,22 +97,24 @@
                   type="text"
                   class="popup__input popup__input_title"
                   placeholder="Título"
+                  name="title"
+                  id="title-input"
                   minlength="2"
                   maxlength="30"
-                  id="title-input"
                   required
                 />
-                <span class="popup__input-error title-input-error"></span>
+                <span class="popup__error" id="title-input-error"></span>
               </label>
               <label class="popup__field">
                 <input
                   type="url"
                   class="popup__input popup__input_url"
                   placeholder="Enlace a la imagen"
+                  name="link"
                   id="url-input"
                   required
                 />
-                <span class="popup__input-error url-input-error"></span>
+                <span class="popup__error" id="url-input-error"></span>
               </label>
               <button type="submit" class="popup__button popup__button_save">
                 Guardar
@@ -129,33 +123,52 @@
           </form>
         </div>
       </div>
-      <!-- popup -->
-
 
       <!-- popup imagen ampliada -->
       <div class="popup popup_image">
         <div class="popup__container popup__container_image">
-          <button type="button" class="popup__button popup__button_close" title="Cerrar">&#x1F7A9;</button>
+          <button type="button" class="popup__button popup__button_close" title="Cerrar">
+            &#x1F7A9;
+          </button>
           <figure class="popup__figure">
-            <img class="popup__image" src="" alt="">
+            <img class="popup__image" src="" alt="" />
             <figcaption class="popup__caption"></figcaption>
           </figure>
         </div>
       </div>
 
-    </div> <!-- cierre de main content -->
-
       <footer class="footer" id="footer">
         <div class="footer__content">
-          <p class="footer__copyright">
-            © 2025 Around The U.S
-          </p>
+          <p class="footer__copyright">© 2025 Around The U.S</p>
         </div>
       </footer>
     </div>
 
-    <script src="./scripts/index.js"></script>
-    <script src="./scripts/cards.js"></script>
+    <!-- plantilla de tarjeta -->
+    <template id="card-template">
+      <div class="main__gallery-card">
+        <img class="main__gallery-image" src="" alt="" />
+        <button
+          type="button"
+          class="main__button main__button_delete"
+          aria-label="Eliminar tarjeta"
+          title="Eliminar"
+        >
+          🗑️
+        </button>
+        <div class="main__gallery-content">
+          <p class="main__gallery-paragraph"></p>
+          <button
+            type="button"
+            class="main__button main__button_like"
+            aria-label="Me gusta"
+          ></button>
+        </div>
+      </div>
+    </template>
 
+    <script src="./scripts/cards.js"></script>
+    <script src="./scripts/validate.js"></script>
+    <script src="./scripts/index.js"></script>
   </body>
 </html>
